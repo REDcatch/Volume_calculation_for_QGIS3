@@ -1024,9 +1024,10 @@ class VolumeCalculationTool:
             )
 
         self.appendLogLine("---------- Results ----------")
-        for polygon_id, (above_volume, below_volume) in self.results.items():
+        label = "Below" if self.current_task_options.counting_option == CountOptions.COUNT_ONLY_BELOW else "Above"
+        for polygon_id, (volume, below_volume) in self.results.items():
             self.appendLogLine("Polygon Id: " + str(polygon_id))
-            self.appendLogLine(f"  Above Volume ({volume_unit}): {round(above_volume, rounding_cutoff)}")
+            self.appendLogLine(f"  {label} Volume ({volume_unit}): {round(volume, rounding_cutoff)}")
             if self.current_task_options.counting_option == CountOptions.COUNT_ABOVE_AND_BELOW:
                 self.appendLogLine(f"  Below Volume ({volume_unit}): {round(below_volume, rounding_cutoff)}")
 
